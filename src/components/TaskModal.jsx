@@ -160,7 +160,7 @@ export function TaskModal({
               type="text"
               required
               maxLength={120}
-              placeholder="e.g., Implement REST API v1 endpoints"
+              placeholder="e.g., Finalize product launch checklist"
               value={title}
               onChange={(e) => setTitle(e.target.value)}
             />

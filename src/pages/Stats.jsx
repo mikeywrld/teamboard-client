@@ -54,10 +54,10 @@ export function StatsPage({ project, onBackToBoard }) {
       >
         <div>
           <h2 id="stats-heading" style={{ margin: '0 0 4px', fontSize: '20px' }}>
-            Contribution Statistics · {project.name}
+            Project Analytics · {project.name}
           </h2>
           <p style={{ margin: 0, fontSize: '13.5px', color: 'var(--text-muted)' }}>
-            Transparent breakdown of tasks assigned, tasks completed, and comments per team member (F9 &amp; F13).
+            Breakdown of assigned tasks, completion progress, and team comments.
           </p>
         </div>
 

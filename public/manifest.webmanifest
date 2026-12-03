@@ -1,7 +1,7 @@
 {
-  "name": "TeamBoard – Student Project Management (MSIS207)",
+  "name": "TeamBoard — Project & Work Management",
   "short_name": "TeamBoard",
-  "description": "A Kanban-based Project Management Web App for Student Teams with automated contribution logs.",
+  "description": "Visual Kanban project and work management for focused teams.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#F6F7FB",

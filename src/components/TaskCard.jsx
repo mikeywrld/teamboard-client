@@ -27,15 +27,15 @@ export function TaskCard({ task, onSelectTask, onMoveStatus, movingTaskId }) {
     if (!task.dueDate) return null;
     if (task.dueAlert === 'overdue') {
       return (
-        <span className="due-badge overdue" title="Overdue task (F10 alert)">
-          ⚠ Overdue · {task.dueDate}
+        <span className="due-badge overdue" title="Overdue task">
+          Overdue · {task.dueDate}
         </span>
       );
     }
     if (task.dueAlert === 'due_soon') {
       return (
-        <span className="due-badge due_soon" title="Due within 48 hours (F10 alert)">
-          ⏰ Due &lt; 48h · {task.dueDate}
+        <span className="due-badge due_soon" title="Due within 48 hours">
+          Due &lt; 48h · {task.dueDate}
         </span>
       );
     }

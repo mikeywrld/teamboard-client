@@ -209,54 +209,53 @@ export function BoardPage({ project, onBackToProjects }) {
             >
               🔑 {project.joinCode} {copiedCode ? '(Copied!)' : ''}
             </button>
-            <span
-              className="health-pill"
-              title="Socket.IO Realtime Sync Status (F11)"
-            >
+            <span className="status-indicator" title="Live synchronization status">
               <span
-                className={`health-dot ${
+                className={`status-dot ${
                   socketState === 'joined' || socketState === 'connected' ? 'ok' : 'loading'
                 }`}
               />
-              Realtime: {socketState === 'joined' ? 'Live' : socketState}
+              {socketState === 'joined' ? 'Live' : 'Syncing'}
             </span>
           </div>
           {project.description && (
-            <p style={{ margin: '6px 0 0', fontSize: '13px', color: 'var(--text-muted)' }}>
+            <p style={{ margin: '6px 0 0', fontSize: '13.5px', color: 'var(--text-muted)' }}>
               {project.description}
             </p>
           )}
         </div>
 
-        <nav className="board-tabs" aria-label="Project sections">
-          <button
-            type="button"
-            className={`tab-btn ${activeTab === 'board' ? 'active' : ''}`}
-            onClick={() => setActiveTab('board')}
-          >
-            📋 Board ({pageInfo.total})
-          </button>
-          <button
-            type="button"
-            className={`tab-btn ${activeTab === 'members' ? 'active' : ''}`}
-            onClick={() => setActiveTab('members')}
-          >
-            👥 Members ({members.length})
-          </button>
-          <button
-            type="button"
-            className={`tab-btn ${activeTab === 'activity' ? 'active' : ''}`}
-            onClick={() => setActiveTab('activity')}
-          >
-            🕒 Activity ({activities.length})
-          </button>
-          <button
-            type="button"
-            className={`tab-btn ${activeTab === 'stats' ? 'active' : ''}`}
-            onClick={() => setActiveTab('stats')}
-          >
-            📊 Stats &amp; CSV
-          </button>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
+          <nav className="board-tabs" aria-label="Project views">
+            <button
+              type="button"
+              className={`tab-btn ${activeTab === 'board' ? 'active' : ''}`}
+              onClick={() => setActiveTab('board')}
+            >
+              Board ({pageInfo.total})
+            </button>
+            <button
+              type="button"
+              className={`tab-btn ${activeTab === 'members' ? 'active' : ''}`}
+              onClick={() => setActiveTab('members')}
+            >
+              Members ({members.length})
+            </button>
+            <button
+              type="button"
+              className={`tab-btn ${activeTab === 'activity' ? 'active' : ''}`}
+              onClick={() => setActiveTab('activity')}
+            >
+              Activity ({activities.length})
+            </button>
+            <button
+              type="button"
+              className={`tab-btn ${activeTab === 'stats' ? 'active' : ''}`}
+              onClick={() => setActiveTab('stats')}
+            >
+              Analytics
+            </button>
+          </nav>
           <button
             type="button"
             className="btn btn-primary btn-sm"
@@ -264,7 +263,7 @@ export function BoardPage({ project, onBackToProjects }) {
           >
             + New Task
           </button>
-        </nav>
+        </div>
       </div>
 
       {error && (
@@ -273,10 +272,10 @@ export function BoardPage({ project, onBackToProjects }) {
         </div>
       )}
 
-      {/* Deadline warning banner (F10) */}
+      {/* Upcoming Deadline Banner */}
       {activeTab === 'board' && (overdueCount > 0 || dueSoonCount > 0) && (
         <div className="alert-banner alert-info" role="status">
-          ⏰ <strong>Deadline Alert (F10):</strong> This board has{' '}
+          <strong>Upcoming Deadlines:</strong> This board has{' '}
           <strong>{overdueCount} overdue</strong> task(s) and{' '}
           <strong>{dueSoonCount} task(s) due within 48 hours</strong>.
         </div>
@@ -284,15 +283,15 @@ export function BoardPage({ project, onBackToProjects }) {
 
       {activeTab === 'board' && (
         <>
-          {/* Filter, Search, Sort & Pagination Bar (F6) */}
+          {/* Filter, Search & Sort Bar */}
           <section className="filter-bar" aria-label="Filter and search tasks">
             <div className="filter-field">
-              <label htmlFor="filter-search-q">Search Tasks (q)</label>
+              <label htmlFor="filter-search-q">Search</label>
               <input
                 id="filter-search-q"
                 className="form-control"
                 type="search"
-                placeholder="Search title or description..."
+                placeholder="Search by title or description..."
                 value={searchQuery}
                 onChange={(e) => {
                   setSearchQuery(e.target.value);
@@ -360,19 +359,19 @@ export function BoardPage({ project, onBackToProjects }) {
             </div>
 
             <div className="filter-field">
-              <label htmlFor="filter-sort">Sort By</label>
+              <label htmlFor="filter-sort">Sort by</label>
               <select
                 id="filter-sort"
                 className="form-control"
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value)}
               >
-                <option value="-created-at">Newest First (-created-at)</option>
-                <option value="created-at">Oldest First (created-at)</option>
-                <option value="due-date">Due Date Earliest (due-date)</option>
-                <option value="-due-date">Due Date Latest (-due-date)</option>
-                <option value="-priority">Priority High→Low (-priority)</option>
-                <option value="title">Title A→Z (title)</option>
+                <option value="-created-at">Newest first</option>
+                <option value="created-at">Oldest first</option>
+                <option value="due-date">Due date (earliest)</option>
+                <option value="-due-date">Due date (latest)</option>
+                <option value="-priority">Priority (high to low)</option>
+                <option value="title">Title (A–Z)</option>
               </select>
             </div>
 

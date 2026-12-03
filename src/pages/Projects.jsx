@@ -151,14 +151,13 @@ export function ProjectsPage({ onOpenProject }) {
                 className="form-control"
                 type="text"
                 required
-                placeholder="e.g., TB-MSIS207 or TB-DEMO05"
+                placeholder="e.g., TB-A8K2M9"
                 value={joinCode}
                 onChange={(e) => setJoinCode(e.target.value)}
               />
             </div>
             <p style={{ margin: '0 0 14px', fontSize: '13px', color: 'var(--text-muted)' }}>
-              Ask your project owner for their unique <code>TB-...</code> code. Demo codes:{' '}
-              <code>TB-MSIS207</code>, <code>TB-DEMO05</code>.
+              Enter the unique invite code shared by your project owner to join their board.
             </p>
             <button type="submit" className="btn btn-secondary" disabled={joining}>
               {joining ? 'Joining…' : 'Join with Code →'}

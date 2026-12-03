@@ -23,15 +23,15 @@ export function RegisterPage({ onSuccess, onSwitchToLogin }) {
   };
 
   return (
-    <main className="page-container">
-      <div style={{ maxWidth: '480px', margin: '16px auto' }}>
-        <section className="surface-card" aria-labelledby="register-heading">
-          <p className="eyebrow">Create Student Account</p>
-          <h1 id="register-heading" style={{ margin: '0 0 6px', fontSize: '24px' }}>
-            Join TeamBoard
+    <main className="auth-hero-wrapper">
+      <div style={{ maxWidth: '460px', margin: '12px auto', padding: '0 16px' }}>
+        <section className="auth-card" aria-labelledby="register-heading">
+          <span className="eyebrow-pill">Get Started Free</span>
+          <h1 id="register-heading" style={{ margin: '0 0 6px', fontSize: '26px' }}>
+            Create your account
           </h1>
-          <p style={{ margin: '0 0 18px', fontSize: '13.5px', color: 'var(--text-muted)' }}>
-            Create an account to start a new student project or join with a teammate’s code.
+          <p style={{ margin: '0 0 22px', fontSize: '14px', color: 'var(--text-muted)' }}>
+            Start organizing projects or join an existing workspace with an invite code.
           </p>
 
           {error && (
@@ -42,34 +42,34 @@ export function RegisterPage({ onSuccess, onSwitchToLogin }) {
 
           <form onSubmit={handleSubmit}>
             <div className="form-group">
-              <label htmlFor="register-name">Full Name *</label>
+              <label htmlFor="register-name">Full name</label>
               <input
                 id="register-name"
                 className="form-control"
                 type="text"
                 required
                 maxLength={100}
-                placeholder="e.g., Tran Minh Khoa"
+                placeholder="e.g., Hoang Long"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
               />
             </div>
 
             <div className="form-group">
-              <label htmlFor="register-email">Email Address *</label>
+              <label htmlFor="register-email">Email address</label>
               <input
                 id="register-email"
                 className="form-control"
                 type="email"
                 required
-                placeholder="student@uit.edu.vn"
+                placeholder="name@example.com"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
               />
             </div>
 
             <div className="form-group">
-              <label htmlFor="register-password">Password (min 6 chars) *</label>
+              <label htmlFor="register-password">Password (min 6 characters)</label>
               <input
                 id="register-password"
                 className="form-control"
@@ -85,7 +85,7 @@ export function RegisterPage({ onSuccess, onSwitchToLogin }) {
             <button
               type="submit"
               className="btn btn-primary"
-              style={{ width: '100%', marginTop: '6px' }}
+              style={{ width: '100%', marginTop: '6px', padding: '11px 16px' }}
               disabled={loading}
             >
               {loading ? 'Creating account…' : 'Create account'}
@@ -94,18 +94,19 @@ export function RegisterPage({ onSuccess, onSwitchToLogin }) {
 
           <div
             style={{
-              marginTop: '18px',
-              paddingTop: '14px',
+              marginTop: '20px',
+              paddingTop: '16px',
               borderTop: '1px solid var(--border-subtle)',
               textAlign: 'center',
-              fontSize: '13.5px'
+              fontSize: '13.5px',
+              color: 'var(--text-muted)'
             }}
           >
             Already have an account?{' '}
             <button
               type="button"
               className="btn btn-ghost btn-sm"
-              style={{ color: 'var(--color-primary)', fontWeight: 700 }}
+              style={{ color: 'var(--color-primary)', fontWeight: 700, padding: '2px 6px' }}
               onClick={onSwitchToLogin}
             >
               Sign in

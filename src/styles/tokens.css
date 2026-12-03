@@ -1,39 +1,46 @@
 :root {
-  /* Core Palette from 03_Flows_and_Tokens.md */
-  --font-main: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --bg-app: #f6f7fb;
+  /* Modern SaaS Typography */
+  --font-heading: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+  --font-main: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Crisp Enterprise & Minimalist SaaS Palette */
+  --bg-app: #f8fafc;
   --bg-surface: #ffffff;
-  --bg-subtle: #eef1f8;
-  --text-main: #18243b;
-  --text-muted: #475569;
-  --border-subtle: #dbe0ea;
+  --bg-subtle: #f1f5f9;
+  --bg-column: #f1f5f9;
+
+  --text-main: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #64748b;
+
+  --border-subtle: #e2e8f0;
   --border-strong: #cbd5e1;
 
-  --color-primary: #334fc0;
-  --color-primary-hover: #263ea3;
-  --color-primary-soft: #e8edff;
-  --color-accent: #d19000;
-  --color-accent-soft: #fef3c7;
+  --color-primary: #2563eb;
+  --color-primary-hover: #1d4ed8;
+  --color-primary-soft: #eff6ff;
+  --color-accent: #f59e0b;
+  --color-accent-soft: #fffbeb;
 
-  /* Kanban Status Tokens from 03_Flows_and_Tokens.md & Section 4.1 */
+  /* Semantic Status Tokens */
   --status-todo: #475569;
   --status-todo-bg: #f1f5f9;
-  --status-doing: #1d4ed8;
-  --status-doing-bg: #dbeafe;
-  --status-review: #854d0e;
-  --status-review-bg: #fef9c3;
-  --status-done: #166534;
-  --status-done-bg: #dcfce7;
+  --status-doing: #2563eb;
+  --status-doing-bg: #eff6ff;
+  --status-review: #b45309;
+  --status-review-bg: #fffbeb;
+  --status-done: #059669;
+  --status-done-bg: #ecfdf5;
 
-  /* Priority & Deadline Alert Tokens (F10) */
-  --danger: #b91c1c;
-  --danger-bg: #fee2e2;
-  --warning: #92400e;
-  --warning-bg: #fef3c7;
-  --success: #166534;
-  --success-bg: #dcfce7;
+  /* Alert & Priority Tokens */
+  --danger: #dc2626;
+  --danger-bg: #fef2f2;
+  --warning: #b45309;
+  --warning-bg: #fffbeb;
+  --success: #059669;
+  --success-bg: #ecfdf5;
 
-  /* Spacing & Radius Tokens */
+  /* Spacing & Radius */
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 16px;
@@ -41,7 +48,10 @@
   --space-5: 32px;
 
   --radius-sm: 8px;
-  --radius-lg: 14px;
-  --shadow-card: 0 2px 8px rgba(24, 36, 59, 0.06);
-  --shadow-modal: 0 20px 45px rgba(24, 36, 59, 0.2);
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-card: 0 1px 3px rgba(15, 23, 42, 0.05), 0 6px 20px rgba(15, 23, 42, 0.04);
+  --shadow-elevated: 0 10px 30px rgba(15, 23, 42, 0.08);
+  --shadow-modal: 0 24px 56px rgba(15, 23, 42, 0.22);
 }

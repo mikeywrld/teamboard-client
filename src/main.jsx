@@ -109,13 +109,14 @@ function App() {
         onRetryHealth={checkApiHealth}
         onGoProjects={handleCloseProject}
         onLogout={handleLogout}
+        onSwitchAuth={setAuthView}
       />
 
       <div id="main-content" tabIndex={-1}>
         {bootstrapping ? (
           <main className="page-container">
             <div className="surface-card" role="status" aria-live="polite">
-              Connecting to TeamBoard API… (If hosted on Render free tier, waking up may take a moment.)
+              Loading your workspace…
             </div>
           </main>
         ) : !user ? (
@@ -137,22 +138,9 @@ function App() {
         )}
       </div>
 
-      <footer
-        style={{
-          maxWidth: '1280px',
-          margin: '32px auto 0',
-          padding: '20px 16px',
-          borderTop: '1px solid var(--border-subtle)',
-          fontSize: '12.5px',
-          color: 'var(--text-muted)',
-          display: 'flex',
-          justifyContent: 'space-between',
-          flexWrap: 'wrap',
-          gap: '8px'
-        }}
-      >
-        <span>TeamBoard · A Kanban-based Project Management Web App for Student Teams (MSIS207)</span>
-        <span>React + Express RESTful API v1 + MongoDB + Socket.IO + PWA</span>
+      <footer className="app-footer">
+        <span>© 2026 TeamBoard. All rights reserved.</span>
+        <span>Visual project &amp; work management</span>
       </footer>
     </>
   );

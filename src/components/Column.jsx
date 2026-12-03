@@ -33,7 +33,7 @@ export function Column({
 
   return (
     <section
-      className={`kanban-column ${dragOver ? 'drag-over' : ''}`}
+      className={`kanban-column col-${status} ${dragOver ? 'drag-over' : ''}`}
       aria-labelledby={`col-heading-${status}`}
       onDragOver={handleDragOver}
       onDragLeave={handleDragLeave}

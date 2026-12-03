@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { api } from '../api/client.js';
 
 const DEMO_ACCOUNT = {
-  label: 'Hoang Long (Project Owner)',
+  label: 'Continue as Hoang Long',
   email: 'long@student.uit.edu.vn',
   password: 'password123'
 };
@@ -39,79 +39,116 @@ export function LoginPage({ onSuccess, onSwitchToRegister }) {
       });
       onSuccess(res);
     } catch (err) {
-      setError(err.message || 'Demo sign in failed');
+      setError(err.message || 'Sign in failed');
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <main className="page-container">
+    <main className="auth-hero-wrapper">
       <div className="auth-grid">
-        <section className="hero-card" aria-labelledby="hero-heading">
-          <p className="eyebrow">MSIS207 Final Project · Kanban Workspace</p>
+        <section aria-labelledby="hero-heading">
+          <span className="eyebrow-pill">Work &amp; Project Management</span>
           <h1 id="hero-heading" className="hero-title">
-            Stop losing tasks in group chat. Track every contribution.
+            Plan, track, and deliver every project with clarity.
           </h1>
-          <p style={{ color: 'var(--text-muted)', margin: '0 0 16px' }}>
-            TeamBoard provides a lightweight 4-column Kanban board, deadline warnings, realtime
-            Socket.IO sync, and an automated contribution log.
+          <p className="hero-subtitle">
+            Organize tasks on a visual Kanban board, catch upcoming deadlines early, and review
+            clear progress analytics — all in one calm, focused workspace.
           </p>
 
-          <ul className="feature-list">
-            <li>
-              <span>✅</span>
-              <span>
-                <strong>4-Column Kanban Board:</strong> To do, Doing, Review, Done with drag-and-drop
-                and mobile 1-tap transitions.
-              </span>
-            </li>
-            <li>
-              <span>⏰</span>
-              <span>
-                <strong>48-Hour Deadline Alerts (F10):</strong> Automatically highlights overdue and
-                due-soon tasks.
-              </span>
-            </li>
-            <li>
-              <span>📊</span>
-              <span>
-                <strong>Verifiable Contribution Stats &amp; CSV Export (F8, F9, F13):</strong> Every
-                task move and comment is logged automatically.
-              </span>
-            </li>
-            <li>
-              <span>⚡</span>
-              <span>
-                <strong>Realtime Socket.IO + PWA (F11, F12):</strong> Instant board updates across
-                tabs and installable web app manifest.
-              </span>
-            </li>
-          </ul>
+          {/* Product-Led SaaS Mini Kanban Preview */}
+          <div className="preview-board-shell" aria-hidden="true">
+            <div className="preview-board-bar">
+              <div className="preview-dots">
+                <span />
+                <span />
+                <span />
+              </div>
+              <span>Product Launch Board</span>
+              <span style={{ color: '#059669' }}>68% complete</span>
+            </div>
+            <div className="preview-cols">
+              <div className="preview-col">
+                <div className="preview-col-title" style={{ color: '#475569' }}>
+                  <span>To do</span>
+                  <span>2</span>
+                </div>
+                <div className="preview-mini-card">
+                  Finalize launch checklist
+                  <div>
+                    <span
+                      className="preview-mini-tag"
+                      style={{ background: '#fef2f2', color: '#dc2626' }}
+                    >
+                      High
+                    </span>
+                  </div>
+                </div>
+                <div className="preview-mini-card">Prepare slide deck</div>
+              </div>
 
-          <div className="demo-accounts-box">
-            <strong style={{ fontSize: '13px', display: 'block' }}>
-              🚀 1-Click Demo Sign-In:
-            </strong>
-            <div className="demo-accounts-grid">
-              <button
-                type="button"
-                className="btn btn-secondary btn-sm"
-                disabled={loading}
-                onClick={handleQuickDemo}
-              >
-                {DEMO_ACCOUNT.label}
-              </button>
+              <div className="preview-col">
+                <div className="preview-col-title" style={{ color: '#2563eb' }}>
+                  <span>Doing</span>
+                  <span>1</span>
+                </div>
+                <div className="preview-mini-card">
+                  Polish mobile layout
+                  <div>
+                    <span
+                      className="preview-mini-tag"
+                      style={{ background: '#fffbeb', color: '#b45309' }}
+                    >
+                      Due soon
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="preview-col">
+                <div className="preview-col-title" style={{ color: '#059669' }}>
+                  <span>Done</span>
+                  <span>3</span>
+                </div>
+                <div className="preview-mini-card">
+                  Design system &amp; tokens
+                  <div>
+                    <span
+                      className="preview-mini-tag"
+                      style={{ background: '#ecfdf5', color: '#059669' }}
+                    >
+                      Completed
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div className="hero-highlights">
+            <div className="hero-highlight-item">
+              <strong>Visual Kanban</strong>
+              Drag cards or move stages in one tap on any device.
+            </div>
+            <div className="hero-highlight-item">
+              <strong>Smart Deadlines</strong>
+              Automatic highlights for overdue and due-soon tasks.
+            </div>
+            <div className="hero-highlight-item">
+              <strong>Clear Analytics</strong>
+              Automatic activity timeline and CSV progress reports.
             </div>
           </div>
         </section>
 
-        <section className="surface-card" aria-labelledby="login-heading">
-          <h2 id="login-heading" style={{ margin: '0 0 6px', fontSize: '22px' }}>
-            Sign in to TeamBoard
+        <section className="auth-card" aria-labelledby="login-heading">
+          <h2 id="login-heading" style={{ margin: '0 0 6px', fontSize: '24px' }}>
+            Welcome back
           </h2>
-          <p style={{ margin: '0 0 18px', fontSize: '13.5px', color: 'var(--text-muted)' }}>
-            Enter your account credentials to open your project boards.
+          <p style={{ margin: '0 0 22px', fontSize: '14px', color: 'var(--text-muted)' }}>
+            Sign in to access your projects and boards.
           </p>
 
           {error && (
@@ -122,7 +159,7 @@ export function LoginPage({ onSuccess, onSwitchToRegister }) {
 
           <form onSubmit={handleSubmit}>
             <div className="form-group">
-              <label htmlFor="login-email">Email Address</label>
+              <label htmlFor="login-email">Email address</label>
               <input
                 id="login-email"
                 className="form-control"
@@ -150,27 +187,40 @@ export function LoginPage({ onSuccess, onSwitchToRegister }) {
             <button
               type="submit"
               className="btn btn-primary"
-              style={{ width: '100%', marginTop: '6px' }}
+              style={{ width: '100%', marginTop: '6px', padding: '11px 16px' }}
               disabled={loading}
             >
               {loading ? 'Signing in…' : 'Sign in'}
             </button>
           </form>
 
+          <div className="demo-divider">or quick access</div>
+
+          <button
+            type="button"
+            className="btn btn-secondary"
+            style={{ width: '100%' }}
+            disabled={loading}
+            onClick={handleQuickDemo}
+          >
+            {DEMO_ACCOUNT.label}
+          </button>
+
           <div
             style={{
-              marginTop: '18px',
-              paddingTop: '14px',
+              marginTop: '20px',
+              paddingTop: '16px',
               borderTop: '1px solid var(--border-subtle)',
               textAlign: 'center',
-              fontSize: '13.5px'
+              fontSize: '13.5px',
+              color: 'var(--text-muted)'
             }}
           >
-            New to TeamBoard?{' '}
+            Don&apos;t have an account?{' '}
             <button
               type="button"
               className="btn btn-ghost btn-sm"
-              style={{ color: 'var(--color-primary)', fontWeight: 700 }}
+              style={{ color: 'var(--color-primary)', fontWeight: 700, padding: '2px 6px' }}
               onClick={onSwitchToRegister}
             >
               Create account

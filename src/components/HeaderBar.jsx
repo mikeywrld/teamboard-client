@@ -1,14 +1,20 @@
 import React from 'react';
-import { API_BASE_URL } from '../api/client.js';
 
-export function HeaderBar({ user, healthState, onRetryHealth, onGoProjects, onLogout }) {
-  const statusLabel =
-    healthState === 'ok'
-      ? 'API Online'
-      : healthState === 'loading'
-        ? 'Waking API…'
-        : 'API Offline';
+function getInitials(name = '') {
+  const parts = String(name).trim().split(/\s+/).filter(Boolean);
+  if (parts.length === 0) return 'U';
+  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+  return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+}
 
+export function HeaderBar({
+  user,
+  healthState,
+  onRetryHealth,
+  onGoProjects,
+  onLogout,
+  onSwitchAuth
+}) {
   return (
     <header className="app-header">
       <div className="app-header-inner">
@@ -19,43 +25,66 @@ export function HeaderBar({ user, healthState, onRetryHealth, onGoProjects, onLo
             onClick={onGoProjects}
             aria-label="Go to TeamBoard home"
           >
+            <span className="brand-mark" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                <rect x="3" y="4" width="5" height="16" rx="1.5" fill="#FFFFFF" />
+                <rect x="10" y="4" width="5" height="11" rx="1.5" fill="#93C5FD" />
+                <rect x="17" y="4" width="4" height="14" rx="1.5" fill="#34D399" />
+              </svg>
+            </span>
             TeamBoard
-            <span className="brand-badge">MSIS207</span>
           </button>
-          <span
-            className="health-pill"
-            role="status"
-            title="API Server Health Status (Render wake-up indicator)"
-          >
-            <span className={`health-dot ${healthState}`} />
-            {statusLabel}
-          </span>
+
+          {healthState === 'loading' && (
+            <span className="status-indicator" role="status">
+              <span className="status-dot loading" />
+              Connecting…
+            </span>
+          )}
           {healthState === 'error' && (
-            <button type="button" className="btn btn-secondary btn-sm" onClick={onRetryHealth}>
-              Retry API
-            </button>
+            <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+              <span className="status-indicator" role="status">
+                <span className="status-dot error" />
+                Offline
+              </span>
+              <button type="button" className="btn btn-secondary btn-sm" onClick={onRetryHealth}>
+                Retry
+              </button>
+            </div>
           )}
         </div>
 
         <nav className="header-right" aria-label="Main navigation">
-          <a
-            href={`${API_BASE_URL}/api/v1/docs`}
-            target="_blank"
-            rel="noreferrer"
-            className="btn btn-ghost btn-sm"
-          >
-            API v1 Docs ↗
-          </a>
-          {user && (
+          {user ? (
             <>
-              <button type="button" className="btn btn-secondary btn-sm" onClick={onGoProjects}>
-                My Projects
+              <button type="button" className="btn btn-ghost btn-sm" onClick={onGoProjects}>
+                Projects
               </button>
-              <span className="user-chip" title={user.email}>
-                👤 {user.name}
+              <span className="user-pill" title={user.email}>
+                <span className="user-avatar" aria-hidden="true">
+                  {getInitials(user.name)}
+                </span>
+                {user.name}
               </span>
-              <button type="button" className="btn btn-ghost btn-sm" onClick={onLogout}>
+              <button type="button" className="btn btn-secondary btn-sm" onClick={onLogout}>
                 Sign out
+              </button>
+            </>
+          ) : (
+            <>
+              <button
+                type="button"
+                className="btn btn-ghost btn-sm"
+                onClick={() => onSwitchAuth?.('login')}
+              >
+                Sign in
+              </button>
+              <button
+                type="button"
+                className="btn btn-primary btn-sm"
+                onClick={() => onSwitchAuth?.('register')}
+              >
+                Get started
               </button>
             </>
           )}
