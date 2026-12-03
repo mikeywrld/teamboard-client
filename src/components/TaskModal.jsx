@@ -32,6 +32,14 @@ export function TaskModal({
   const [postingComment, setPostingComment] = useState(false);
 
   useEffect(() => {
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [onClose]);
+
+  useEffect(() => {
     if (!isEditing) return;
     let active = true;
     setLoadingComments(true);

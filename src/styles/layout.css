@@ -26,6 +26,24 @@ textarea:focus-visible {
   outline-offset: 2px;
 }
 
+/* WCAG 2.1 SC 2.4.1 Skip to Main Content Link */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 8px;
+  z-index: 100;
+  background: var(--color-primary);
+  color: #ffffff;
+  padding: 10px 16px;
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  left: 12px;
+}
+
 /* Top Header Bar */
 .app-header {
   background: var(--bg-surface);

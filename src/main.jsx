@@ -100,6 +100,9 @@ function App() {
 
   return (
     <>
+      <a href="#main-content" className="skip-link">
+        Skip to main content
+      </a>
       <HeaderBar
         user={user}
         healthState={healthState}
@@ -108,29 +111,31 @@ function App() {
         onLogout={handleLogout}
       />
 
-      {bootstrapping ? (
-        <main className="page-container">
-          <div className="surface-card" role="status">
-            Connecting to TeamBoard API… (If hosted on Render free tier, waking up may take a moment.)
-          </div>
-        </main>
-      ) : !user ? (
-        authView === 'register' ? (
-          <RegisterPage
-            onSuccess={handleAuthSuccess}
-            onSwitchToLogin={() => setAuthView('login')}
-          />
+      <div id="main-content" tabIndex={-1}>
+        {bootstrapping ? (
+          <main className="page-container">
+            <div className="surface-card" role="status" aria-live="polite">
+              Connecting to TeamBoard API… (If hosted on Render free tier, waking up may take a moment.)
+            </div>
+          </main>
+        ) : !user ? (
+          authView === 'register' ? (
+            <RegisterPage
+              onSuccess={handleAuthSuccess}
+              onSwitchToLogin={() => setAuthView('login')}
+            />
+          ) : (
+            <LoginPage
+              onSuccess={handleAuthSuccess}
+              onSwitchToRegister={() => setAuthView('register')}
+            />
+          )
+        ) : activeProject ? (
+          <BoardPage project={activeProject} onBackToProjects={handleCloseProject} />
         ) : (
-          <LoginPage
-            onSuccess={handleAuthSuccess}
-            onSwitchToRegister={() => setAuthView('register')}
-          />
-        )
-      ) : activeProject ? (
-        <BoardPage project={activeProject} onBackToProjects={handleCloseProject} />
-      ) : (
-        <ProjectsPage onOpenProject={handleOpenProject} />
-      )}
+          <ProjectsPage onOpenProject={handleOpenProject} />
+        )}
+      </div>
 
       <footer
         style={{
