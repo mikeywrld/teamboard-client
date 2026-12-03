@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { api } from '../api/client.js';
+import { GoogleSignInButton } from '../components/GoogleSignInButton.jsx';
 
 const DEMO_ACCOUNT = {
   label: 'Continue as Hoang Long',
@@ -194,17 +195,24 @@ export function LoginPage({ onSuccess, onSwitchToRegister }) {
             </button>
           </form>
 
-          <div className="demo-divider">or quick access</div>
+          <div className="demo-divider">or continue with</div>
 
-          <button
-            type="button"
-            className="btn btn-secondary"
-            style={{ width: '100%' }}
-            disabled={loading}
-            onClick={handleQuickDemo}
-          >
-            {DEMO_ACCOUNT.label}
-          </button>
+          <div style={{ display: 'grid', gap: '10px' }}>
+            <GoogleSignInButton
+              onSuccess={onSuccess}
+              onError={setError}
+              disabled={loading}
+            />
+            <button
+              type="button"
+              className="btn btn-secondary"
+              style={{ width: '100%' }}
+              disabled={loading}
+              onClick={handleQuickDemo}
+            >
+              {DEMO_ACCOUNT.label}
+            </button>
+          </div>
 
           <div
             style={{

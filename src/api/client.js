@@ -69,6 +69,9 @@ export const api = {
   login: (payload) =>
     apiRequest('/api/v1/auth/login', { method: 'POST', body: payload, token: '' }),
 
+  loginWithGoogle: (credential) =>
+    apiRequest('/api/v1/auth/google', { method: 'POST', body: { credential }, token: '' }),
+
   getMe: () => apiRequest('/api/v1/auth/me'),
 
   listProjects: () => apiRequest('/api/v1/projects'),

@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { api } from '../api/client.js';
+import { GoogleSignInButton } from '../components/GoogleSignInButton.jsx';
 
 export function RegisterPage({ onSuccess, onSwitchToLogin }) {
   const [name, setName] = useState('');
@@ -91,6 +92,14 @@ export function RegisterPage({ onSuccess, onSwitchToLogin }) {
               {loading ? 'Creating account…' : 'Create account'}
             </button>
           </form>
+
+          <div className="demo-divider">or sign up with</div>
+
+          <GoogleSignInButton
+            onSuccess={onSuccess}
+            onError={setError}
+            disabled={loading}
+          />
 
           <div
             style={{
