@@ -66,4 +66,6 @@ Import this repository, select Vite, leave root directory blank. Build: `npm run
 All `VITE_*` variables are public browser configuration. Never put DB credentials or JWT secrets there.
 
 - Repository: [teamboard-client](https://github.com/mikeywrld/teamboard-client)
-- Live UI URL: Pending deployment
+- Live UI URL: https://teamboard-client-one.vercel.app
+- Live API URL: https://teamboard-api-n7j1.onrender.com
+- Public API Docs: https://teamboard-api-n7j1.onrender.com/api/v1/docs
