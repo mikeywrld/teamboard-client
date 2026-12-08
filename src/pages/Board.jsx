@@ -5,6 +5,7 @@ import { Column } from '../components/Column.jsx';
 import { TaskModal } from '../components/TaskModal.jsx';
 import { MemberList } from '../components/MemberList.jsx';
 import { ActivityPanel } from '../components/ActivityPanel.jsx';
+import { AssistantWidget } from '../components/AssistantWidget.jsx';
 import { StatsPage } from './Stats.jsx';
 
 const COLUMNS = [
@@ -499,6 +500,8 @@ export function BoardPage({ project, onBackToProjects }) {
           onDeleted={handleTaskDeleted}
         />
       )}
+
+      <AssistantWidget project={project} />
     </main>
   );
 }

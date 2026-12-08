@@ -129,6 +129,12 @@ export const api = {
 
   getStats: (projectId) => apiRequest(`/api/v1/projects/${projectId}/stats`),
 
+  askAssistant: (projectId, { message, history = [] }) =>
+    apiRequest(`/api/v1/projects/${projectId}/assistant`, {
+      method: 'POST',
+      body: { message, history }
+    }),
+
   downloadStatsCsv: async (projectId) => {
     const csvText = await apiRequest(`/api/v1/projects/${projectId}/stats?format=csv`);
     const blob = new Blob([csvText], { type: 'text/csv;charset=utf-8;' });
