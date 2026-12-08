@@ -1,44 +1,52 @@
 :root {
-  /* Modern SaaS Typography */
+  /* Modern Enterprise SaaS Typography (ProjectManager-inspired) */
   --font-heading: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
   --font-main: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 
-  /* Crisp Enterprise & Minimalist SaaS Palette */
-  --bg-app: #f8fafc;
+  /* Signature ProjectManager.com Palette: Deep Navy + Enterprise Blue + Energetic Green CTA */
+  --bg-app: #f4f7fb;
   --bg-surface: #ffffff;
-  --bg-subtle: #f1f5f9;
-  --bg-column: #f1f5f9;
+  --bg-subtle: #edf2f7;
+  --bg-column: #eef3f9;
+  --bg-navy: #0b1f44;
+  --bg-navy-soft: #132b5e;
 
-  --text-main: #0f172a;
+  --text-main: #0b1f44;
   --text-secondary: #334155;
-  --text-muted: #64748b;
+  --text-muted: #5a6b84;
 
-  --border-subtle: #e2e8f0;
+  --border-subtle: #e1e8f0;
   --border-strong: #cbd5e1;
 
-  --color-primary: #2563eb;
-  --color-primary-hover: #1d4ed8;
-  --color-primary-soft: #eff6ff;
+  --color-primary: #0066ff;
+  --color-primary-hover: #0052cc;
+  --color-primary-soft: #e8f1ff;
+
+  /* ProjectManager Signature Action Green CTA */
+  --color-cta: #00b86b;
+  --color-cta-hover: #009c5a;
+  --color-cta-soft: #e6f9f0;
+
   --color-accent: #f59e0b;
   --color-accent-soft: #fffbeb;
 
   /* Semantic Status Tokens */
   --status-todo: #475569;
   --status-todo-bg: #f1f5f9;
-  --status-doing: #2563eb;
-  --status-doing-bg: #eff6ff;
+  --status-doing: #0066ff;
+  --status-doing-bg: #e8f1ff;
   --status-review: #b45309;
   --status-review-bg: #fffbeb;
-  --status-done: #059669;
-  --status-done-bg: #ecfdf5;
+  --status-done: #008a50;
+  --status-done-bg: #e6f9f0;
 
   /* Alert & Priority Tokens */
-  --danger: #dc2626;
-  --danger-bg: #fef2f2;
+  --danger: #e11d48;
+  --danger-bg: #fff1f2;
   --warning: #b45309;
   --warning-bg: #fffbeb;
-  --success: #059669;
-  --success-bg: #ecfdf5;
+  --success: #008a50;
+  --success-bg: #e6f9f0;
 
   /* Spacing & Radius */
   --space-1: 4px;
@@ -50,8 +58,8 @@
   --radius-sm: 8px;
   --radius-md: 12px;
   --radius-lg: 16px;
-  --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
-  --shadow-card: 0 1px 3px rgba(15, 23, 42, 0.05), 0 6px 20px rgba(15, 23, 42, 0.04);
-  --shadow-elevated: 0 10px 30px rgba(15, 23, 42, 0.08);
-  --shadow-modal: 0 24px 56px rgba(15, 23, 42, 0.22);
+  --shadow-xs: 0 1px 2px rgba(11, 31, 68, 0.05);
+  --shadow-card: 0 2px 6px rgba(11, 31, 68, 0.05), 0 8px 24px rgba(11, 31, 68, 0.05);
+  --shadow-elevated: 0 12px 34px rgba(11, 31, 68, 0.1);
+  --shadow-modal: 0 24px 60px rgba(11, 31, 68, 0.25);
 }

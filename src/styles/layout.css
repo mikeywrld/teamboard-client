@@ -91,14 +91,14 @@ textarea:focus-visible {
 }
 
 .brand-mark {
-  width: 32px;
-  height: 32px;
+  width: 34px;
+  height: 34px;
   border-radius: 9px;
-  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  background: linear-gradient(135deg, var(--bg-navy), var(--color-primary));
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 3px 10px rgba(37, 99, 235, 0.25);
+  box-shadow: 0 3px 10px rgba(0, 102, 255, 0.25);
 }
 
 .header-right {
@@ -187,11 +187,21 @@ textarea:focus-visible {
 }
 
 .btn-primary {
-  background: var(--color-primary);
+  background: var(--color-cta);
   color: #ffffff;
-  box-shadow: 0 1px 2px rgba(37, 99, 235, 0.2);
+  box-shadow: 0 2px 6px rgba(0, 184, 107, 0.26);
 }
 .btn-primary:hover:not(:disabled) {
+  background: var(--color-cta-hover);
+  transform: translateY(-1px);
+}
+
+.btn-blue {
+  background: var(--color-primary);
+  color: #ffffff;
+  box-shadow: 0 2px 6px rgba(0, 102, 255, 0.22);
+}
+.btn-blue:hover:not(:disabled) {
   background: var(--color-primary-hover);
   transform: translateY(-1px);
 }
@@ -237,9 +247,77 @@ textarea:focus-visible {
 
 /* Landing / Auth Layout (ProjectManager.com + Relis inspired) */
 .auth-hero-wrapper {
-  background: radial-gradient(circle at 12% 18%, rgba(37, 99, 235, 0.08), transparent 42%),
-    radial-gradient(circle at 88% 82%, rgba(16, 185, 129, 0.06), transparent 40%);
-  padding: 28px 0 48px;
+  background: linear-gradient(180deg, #0b1f44 0%, #132b5e 46%, var(--bg-app) 46.2%, var(--bg-app) 100%);
+  padding: 40px 0 56px;
+}
+
+.hero-on-dark .eyebrow-pill {
+  background: rgba(0, 184, 107, 0.16);
+  color: #34d399;
+  border: 1px solid rgba(52, 211, 153, 0.28);
+}
+
+.hero-on-dark .hero-title {
+  color: #ffffff;
+}
+
+.hero-on-dark .hero-subtitle {
+  color: #cbd5e1;
+}
+
+.preview-view-tabs {
+  display: inline-flex;
+  gap: 6px;
+  background: var(--bg-subtle);
+  padding: 3px;
+  border-radius: 7px;
+  font-size: 11px;
+  font-weight: 700;
+}
+.preview-view-tab {
+  padding: 3px 9px;
+  border-radius: 5px;
+  color: var(--text-muted);
+}
+.preview-view-tab.active {
+  background: #ffffff;
+  color: var(--color-primary);
+  box-shadow: var(--shadow-xs);
+}
+
+.assignee-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.assignee-avatar-sm {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+  font-size: 10px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.board-progress-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--color-cta-soft);
+  color: var(--success);
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
 }
 
 .auth-grid {
@@ -672,13 +750,13 @@ textarea.form-control {
   border-top-color: #64748b;
 }
 .kanban-column.col-doing {
-  border-top-color: #2563eb;
+  border-top-color: #0066ff;
 }
 .kanban-column.col-review {
-  border-top-color: #d97706;
+  border-top-color: #f59e0b;
 }
 .kanban-column.col-done {
-  border-top-color: #059669;
+  border-top-color: #00b86b;
 }
 
 .kanban-column.drag-over {

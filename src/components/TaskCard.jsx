@@ -8,6 +8,13 @@ const STATUS_LABELS = {
   done: 'Done'
 };
 
+function getInitials(name = '') {
+  const parts = String(name).trim().split(/\s+/).filter(Boolean);
+  if (parts.length === 0) return '?';
+  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+  return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+}
+
 export function TaskCard({ task, onSelectTask, onMoveStatus, movingTaskId }) {
   const currentIdx = STATUS_ORDER.indexOf(task.status);
   const prevStatus = currentIdx > 0 ? STATUS_ORDER[currentIdx - 1] : null;
@@ -71,9 +78,16 @@ export function TaskCard({ task, onSelectTask, onMoveStatus, movingTaskId }) {
       {task.description && <p className="task-desc-snippet">{task.description}</p>}
 
       <div className="task-meta-row">
-        <span>
-          {task.assignee ? `👤 ${task.assignee.name}` : '⚪ Unassigned'}
-        </span>
+        {task.assignee ? (
+          <span className="assignee-chip">
+            <span className="assignee-avatar-sm" aria-hidden="true">
+              {getInitials(task.assignee.name)}
+            </span>
+            {task.assignee.name}
+          </span>
+        ) : (
+          <span>Unassigned</span>
+        )}
         <span>💬 {task.commentCount || 0}</span>
       </div>
 

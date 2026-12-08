@@ -179,9 +179,11 @@ export function BoardPage({ project, onBackToProjects }) {
     }
   };
 
-  // Count overdue & due-soon tasks (F10)
+  // Count overdue, due-soon, and completion progress
   const overdueCount = tasks.filter((t) => t.dueAlert === 'overdue').length;
   const dueSoonCount = tasks.filter((t) => t.dueAlert === 'due_soon').length;
+  const doneCount = tasks.filter((t) => t.status === 'done').length;
+  const completionPct = tasks.length > 0 ? Math.round((doneCount / tasks.length) * 100) : 0;
 
   return (
     <main className="page-container">
@@ -209,6 +211,9 @@ export function BoardPage({ project, onBackToProjects }) {
             >
               🔑 {project.joinCode} {copiedCode ? '(Copied!)' : ''}
             </button>
+            <span className="board-progress-pill" title="Current board completion progress">
+              {doneCount}/{tasks.length} done · {completionPct}%
+            </span>
             <span className="status-indicator" title="Live synchronization status">
               <span
                 className={`status-dot ${

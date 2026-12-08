@@ -2,15 +2,9 @@ import React, { useState } from 'react';
 import { api } from '../api/client.js';
 import { GoogleSignInButton } from '../components/GoogleSignInButton.jsx';
 
-const DEMO_ACCOUNT = {
-  label: 'Continue as Hoang Long',
-  email: 'long@student.uit.edu.vn',
-  password: 'password123'
-};
-
 export function LoginPage({ onSuccess, onSwitchToRegister }) {
-  const [email, setEmail] = useState(DEMO_ACCOUNT.email);
-  const [password, setPassword] = useState(DEMO_ACCOUNT.password);
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
@@ -28,38 +22,20 @@ export function LoginPage({ onSuccess, onSwitchToRegister }) {
     }
   };
 
-  const handleQuickDemo = async () => {
-    setEmail(DEMO_ACCOUNT.email);
-    setPassword(DEMO_ACCOUNT.password);
-    setError('');
-    setLoading(true);
-    try {
-      const res = await api.login({
-        email: DEMO_ACCOUNT.email,
-        password: DEMO_ACCOUNT.password
-      });
-      onSuccess(res);
-    } catch (err) {
-      setError(err.message || 'Sign in failed');
-    } finally {
-      setLoading(false);
-    }
-  };
-
   return (
     <main className="auth-hero-wrapper">
       <div className="auth-grid">
-        <section aria-labelledby="hero-heading">
-          <span className="eyebrow-pill">Work &amp; Project Management</span>
+        <section className="hero-on-dark" aria-labelledby="hero-heading">
+          <span className="eyebrow-pill">Project &amp; Work Management</span>
           <h1 id="hero-heading" className="hero-title">
-            Plan, track, and deliver every project with clarity.
+            Plan, track, and deliver projects on time.
           </h1>
           <p className="hero-subtitle">
-            Organize tasks on a visual Kanban board, catch upcoming deadlines early, and review
-            clear progress analytics — all in one calm, focused workspace.
+            Manage tasks on visual Kanban boards, track deadlines in real time, and review team
+            progress analytics — all in one unified workspace.
           </p>
 
-          {/* Product-Led SaaS Mini Kanban Preview */}
+          {/* ProjectManager-inspired Multi-View Workspace Preview */}
           <div className="preview-board-shell" aria-hidden="true">
             <div className="preview-board-bar">
               <div className="preview-dots">
@@ -67,8 +43,12 @@ export function LoginPage({ onSuccess, onSwitchToRegister }) {
                 <span />
                 <span />
               </div>
-              <span>Product Launch Board</span>
-              <span style={{ color: '#059669' }}>68% complete</span>
+              <div className="preview-view-tabs">
+                <span className="preview-view-tab active">Board</span>
+                <span className="preview-view-tab">Activity</span>
+                <span className="preview-view-tab">Analytics</span>
+              </div>
+              <span style={{ color: '#008a50' }}>68% complete</span>
             </div>
             <div className="preview-cols">
               <div className="preview-col">
@@ -77,48 +57,48 @@ export function LoginPage({ onSuccess, onSwitchToRegister }) {
                   <span>2</span>
                 </div>
                 <div className="preview-mini-card">
-                  Finalize launch checklist
+                  Launch onboarding flow
                   <div>
                     <span
                       className="preview-mini-tag"
-                      style={{ background: '#fef2f2', color: '#dc2626' }}
+                      style={{ background: '#fff1f2', color: '#e11d48' }}
                     >
                       High
                     </span>
                   </div>
                 </div>
-                <div className="preview-mini-card">Prepare slide deck</div>
+                <div className="preview-mini-card">Run usability tests</div>
               </div>
 
               <div className="preview-col">
-                <div className="preview-col-title" style={{ color: '#2563eb' }}>
+                <div className="preview-col-title" style={{ color: '#0066ff' }}>
                   <span>Doing</span>
-                  <span>1</span>
+                  <span>2</span>
                 </div>
                 <div className="preview-mini-card">
-                  Polish mobile layout
+                  Optimize checkout speed
                   <div>
                     <span
                       className="preview-mini-tag"
                       style={{ background: '#fffbeb', color: '#b45309' }}
                     >
-                      Due soon
+                      Due &lt; 48h
                     </span>
                   </div>
                 </div>
               </div>
 
               <div className="preview-col">
-                <div className="preview-col-title" style={{ color: '#059669' }}>
+                <div className="preview-col-title" style={{ color: '#008a50' }}>
                   <span>Done</span>
                   <span>3</span>
                 </div>
                 <div className="preview-mini-card">
-                  Design system &amp; tokens
+                  Menu &amp; cart wireframes
                   <div>
                     <span
                       className="preview-mini-tag"
-                      style={{ background: '#ecfdf5', color: '#059669' }}
+                      style={{ background: '#e6f9f0', color: '#008a50' }}
                     >
                       Completed
                     </span>
@@ -130,26 +110,26 @@ export function LoginPage({ onSuccess, onSwitchToRegister }) {
 
           <div className="hero-highlights">
             <div className="hero-highlight-item">
-              <strong>Visual Kanban</strong>
-              Drag cards or move stages in one tap on any device.
+              <strong>Kanban Boards</strong>
+              Visualize workflows and move tasks in one click.
             </div>
             <div className="hero-highlight-item">
-              <strong>Smart Deadlines</strong>
-              Automatic highlights for overdue and due-soon tasks.
+              <strong>Deadline Tracking</strong>
+              Spot overdue and upcoming milestones immediately.
             </div>
             <div className="hero-highlight-item">
-              <strong>Clear Analytics</strong>
-              Automatic activity timeline and CSV progress reports.
+              <strong>Team Analytics</strong>
+              Automated activity logs and exportable CSV reports.
             </div>
           </div>
         </section>
 
         <section className="auth-card" aria-labelledby="login-heading">
           <h2 id="login-heading" style={{ margin: '0 0 6px', fontSize: '24px' }}>
-            Welcome back
+            Sign in to TeamBoard
           </h2>
           <p style={{ margin: '0 0 22px', fontSize: '14px', color: 'var(--text-muted)' }}>
-            Sign in to access your projects and boards.
+            Enter your credentials to open your workspace.
           </p>
 
           {error && (
@@ -160,13 +140,14 @@ export function LoginPage({ onSuccess, onSwitchToRegister }) {
 
           <form onSubmit={handleSubmit}>
             <div className="form-group">
-              <label htmlFor="login-email">Email address</label>
+              <label htmlFor="login-email">Work email</label>
               <input
                 id="login-email"
                 className="form-control"
                 type="email"
                 required
                 autoComplete="email"
+                placeholder="name@company.com"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
               />
@@ -180,6 +161,7 @@ export function LoginPage({ onSuccess, onSwitchToRegister }) {
                 type="password"
                 required
                 autoComplete="current-password"
+                placeholder="Enter your password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
               />
@@ -197,22 +179,7 @@ export function LoginPage({ onSuccess, onSwitchToRegister }) {
 
           <div className="demo-divider">or continue with</div>
 
-          <div style={{ display: 'grid', gap: '10px' }}>
-            <GoogleSignInButton
-              onSuccess={onSuccess}
-              onError={setError}
-              disabled={loading}
-            />
-            <button
-              type="button"
-              className="btn btn-secondary"
-              style={{ width: '100%' }}
-              disabled={loading}
-              onClick={handleQuickDemo}
-            >
-              {DEMO_ACCOUNT.label}
-            </button>
-          </div>
+          <GoogleSignInButton onSuccess={onSuccess} onError={setError} disabled={loading} />
 
           <div
             style={{
@@ -224,14 +191,14 @@ export function LoginPage({ onSuccess, onSwitchToRegister }) {
               color: 'var(--text-muted)'
             }}
           >
-            Don&apos;t have an account?{' '}
+            New to TeamBoard?{' '}
             <button
               type="button"
               className="btn btn-ghost btn-sm"
               style={{ color: 'var(--color-primary)', fontWeight: 700, padding: '2px 6px' }}
               onClick={onSwitchToRegister}
             >
-              Create account
+              Create free account
             </button>
           </div>
         </section>
