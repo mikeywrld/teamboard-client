@@ -3,13 +3,36 @@
   --font-heading: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
   --font-main: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 
-  /* Signature ProjectManager.com Palette: Deep Navy + Enterprise Blue + Energetic Green CTA */
-  --bg-app: #f4f7fb;
+  /* Vibrant Modern Kanban SaaS Palette (Trello + Monday.com + ProjectManager inspired) */
+  --bg-app: #eef3fb;
+  --bg-app-mesh:
+    radial-gradient(circle at 8% 10%, rgba(56, 189, 248, 0.22) 0%, transparent 38%),
+    radial-gradient(circle at 92% 14%, rgba(99, 102, 241, 0.2) 0%, transparent 40%),
+    radial-gradient(circle at 82% 88%, rgba(16, 185, 129, 0.16) 0%, transparent 42%),
+    radial-gradient(circle at 14% 85%, rgba(251, 191, 36, 0.12) 0%, transparent 38%),
+    linear-gradient(180deg, #edf3fc 0%, #f4f7fc 52%, #eef6f4 100%);
   --bg-surface: #ffffff;
-  --bg-subtle: #edf2f7;
+  --bg-subtle: #edf2f9;
   --bg-column: #eef3f9;
   --bg-navy: #0b1f44;
-  --bg-navy-soft: #132b5e;
+  --bg-navy-soft: #163775;
+
+  /* Color-Tinted Kanban Column Surfaces */
+  --col-todo-bg: linear-gradient(180deg, #e8eeff 0%, #f4f6ff 100%);
+  --col-todo-border: #c7d2fe;
+  --col-todo-accent: #6366f1;
+
+  --col-doing-bg: linear-gradient(180deg, #dbeafe 0%, #eff6ff 100%);
+  --col-doing-border: #93c5fd;
+  --col-doing-accent: #0066ff;
+
+  --col-review-bg: linear-gradient(180deg, #fef3c7 0%, #fffbeb 100%);
+  --col-review-border: #fcd34d;
+  --col-review-accent: #f59e0b;
+
+  --col-done-bg: linear-gradient(180deg, #d1fae5 0%, #ecfdf5 100%);
+  --col-done-border: #6ee7b7;
+  --col-done-accent: #00b86b;
 
   --text-main: #0b1f44;
   --text-secondary: #334155;
