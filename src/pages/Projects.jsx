@@ -65,7 +65,13 @@ export function ProjectsPage({ onOpenProject }) {
       const joined = await api.joinProject(joinCode.trim());
       await loadProjects();
       setJoinCode('');
-      setNotice(`Joined project "${joined.name}" (${joined.joinCode})`);
+      if (joined.membershipStatus === 'pending') {
+        setNotice(
+          `Join request sent to "${joined.name}" (${joined.joinCode}). Waiting for the project owner to approve.`
+        );
+      } else {
+        setNotice(`Joined project "${joined.name}" (${joined.joinCode})`);
+      }
     } catch (err) {
       setError(err.message || 'Could not join project with that code');
     } finally {
@@ -212,12 +218,33 @@ export function ProjectsPage({ onOpenProject }) {
             {projects.map((p) => {
               const pct =
                 p.taskCount > 0 ? Math.round(((p.doneCount || 0) / p.taskCount) * 100) : 0;
+              const isPending = p.membershipStatus === 'pending';
               return (
                 <article key={p.id} className="project-card">
                   <div>
                     <div className="project-card-header">
                       <h3 style={{ margin: 0, fontSize: '18px' }}>{p.name}</h3>
-                      <span className={`role-badge ${p.role}`}>{p.role}</span>
+                      <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
+                        {isPending ? (
+                          <span
+                            className="role-badge"
+                            style={{ background: 'var(--warning-bg)', color: 'var(--warning)' }}
+                          >
+                            Pending Approval
+                          </span>
+                        ) : (
+                          <span className={`role-badge ${p.role}`}>{p.role}</span>
+                        )}
+                        {p.role === 'owner' && p.pendingCount > 0 && (
+                          <span
+                            className="role-badge"
+                            style={{ background: 'var(--warning-bg)', color: 'var(--warning)' }}
+                            title="Pending join requests waiting for your approval"
+                          >
+                            🔔 {p.pendingCount} pending
+                          </span>
+                        )}
+                      </div>
                     </div>
                     {p.description && (
                       <p
@@ -275,13 +302,24 @@ export function ProjectsPage({ onOpenProject }) {
                             Hold to Delete
                           </HoldConfirmButton>
                         )}
-                        <MagneticButton
-                          type="button"
-                          className="btn btn-primary btn-sm"
-                          onClick={() => onOpenProject(p)}
-                        >
-                          Open Board →
-                        </MagneticButton>
+                        {isPending ? (
+                          <button
+                            type="button"
+                            className="btn btn-secondary btn-sm"
+                            disabled
+                            title="Waiting for project owner to approve your join request"
+                          >
+                            ⏳ Awaiting Owner
+                          </button>
+                        ) : (
+                          <MagneticButton
+                            type="button"
+                            className="btn btn-primary btn-sm"
+                            onClick={() => onOpenProject(p)}
+                          >
+                            Open Board →
+                          </MagneticButton>
+                        )}
                       </div>
                     </div>
                   </div>

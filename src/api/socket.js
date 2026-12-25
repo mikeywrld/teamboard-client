@@ -34,6 +34,7 @@ export function connectProjectSocket(projectId, handlers = {}) {
   if (handlers.onTaskDeleted) socket.on('task:deleted', handlers.onTaskDeleted);
   if (handlers.onCommentAdded) socket.on('comment:added', handlers.onCommentAdded);
   if (handlers.onActivityCreated) socket.on('activity:created', handlers.onActivityCreated);
+  if (handlers.onMemberUpdated) socket.on('member:updated', handlers.onMemberUpdated);
 
   return () => {
     socket.emit('project:leave', projectId);

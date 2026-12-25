@@ -15,7 +15,7 @@ function getInitials(name = '') {
   return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
 }
 
-export function TaskCard({ task, onSelectTask, onMoveStatus, movingTaskId }) {
+export function TaskCard({ task, isOwner = false, onSelectTask, onMoveStatus, movingTaskId }) {
   const currentIdx = STATUS_ORDER.indexOf(task.status);
   const prevStatus = currentIdx > 0 ? STATUS_ORDER[currentIdx - 1] : null;
   const nextStatus =
@@ -146,21 +146,41 @@ export function TaskCard({ task, onSelectTask, onMoveStatus, movingTaskId }) {
               ← {STATUS_LABELS[prevStatus]}
             </button>
           )}
-          {nextStatus && (
-            <button
-              type="button"
-              className={`btn btn-primary btn-sm btn-progress-host ${isBusy ? 'is-progressing' : ''}`}
-              disabled={isBusy}
-              onClick={() => onMoveStatus(task.id, nextStatus)}
-              title={`Move to ${STATUS_LABELS[nextStatus]}`}
-            >
-              {isBusy && <span className="btn-progress-bar" aria-hidden="true" />}
-              <span className="btn-progress-content">
-                {isBusy && <span className="btn-progress-spinner" aria-hidden="true" />}
-                <span>{isBusy ? 'Moving…' : `${STATUS_LABELS[nextStatus]} →`}</span>
-              </span>
-            </button>
-          )}
+          {nextStatus &&
+            (nextStatus === 'done' && !isOwner ? (
+              <button
+                type="button"
+                className="btn btn-secondary btn-sm"
+                disabled
+                title="Only the project owner can verify and approve tasks into Done"
+              >
+                ⏳ Owner Review
+              </button>
+            ) : (
+              <button
+                type="button"
+                className={`btn btn-primary btn-sm btn-progress-host ${isBusy ? 'is-progressing' : ''}`}
+                disabled={isBusy}
+                onClick={() => onMoveStatus(task.id, nextStatus)}
+                title={
+                  nextStatus === 'done'
+                    ? 'Verify and approve task as Done'
+                    : `Move to ${STATUS_LABELS[nextStatus]}`
+                }
+              >
+                {isBusy && <span className="btn-progress-bar" aria-hidden="true" />}
+                <span className="btn-progress-content">
+                  {isBusy && <span className="btn-progress-spinner" aria-hidden="true" />}
+                  <span>
+                    {isBusy
+                      ? 'Moving…'
+                      : nextStatus === 'done'
+                        ? '✓ Verify & Done'
+                        : `${STATUS_LABELS[nextStatus]} →`}
+                  </span>
+                </span>
+              </button>
+            ))}
         </div>
         <button
           type="button"

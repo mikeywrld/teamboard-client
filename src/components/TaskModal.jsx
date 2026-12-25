@@ -7,6 +7,7 @@ export function TaskModal({
   task,
   defaultStatus = 'todo',
   members = [],
+  isOwner = false,
   origin = null,
   onClose,
   onSaved,
@@ -221,7 +222,9 @@ export function TaskModal({
                 <option value="todo">To do</option>
                 <option value="doing">Doing</option>
                 <option value="review">Review</option>
-                <option value="done">Done</option>
+                <option value="done" disabled={!isOwner && task?.status !== 'done'}>
+                  {isOwner || task?.status === 'done' ? 'Done' : 'Done (Owner verify required)'}
+                </option>
               </select>
             </div>
 

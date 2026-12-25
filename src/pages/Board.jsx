@@ -146,6 +146,9 @@ export function BoardPage({ project, onBackToProjects }) {
       onCommentAdded: () => {
         fetchTasks();
         fetchMembersAndActivities();
+      },
+      onMemberUpdated: () => {
+        fetchMembersAndActivities();
       }
     });
     return disconnect;
@@ -220,6 +223,31 @@ export function BoardPage({ project, onBackToProjects }) {
       setCopiedCode(false);
     }
   };
+
+  const handleApproveMember = async (userId) => {
+    setError('');
+    try {
+      await api.approveMember(project.id, userId);
+      await fetchMembersAndActivities();
+    } catch (err) {
+      setError(err.message || 'Could not approve member');
+    }
+  };
+
+  const handleRemoveMember = async (userId) => {
+    setError('');
+    try {
+      await api.removeMember(project.id, userId);
+      await fetchMembersAndActivities();
+    } catch (err) {
+      setError(err.message || 'Could not remove member');
+    }
+  };
+
+  // Owner role & member lists
+  const isOwner = project.role === 'owner';
+  const approvedMembers = members.filter((m) => m.status !== 'pending');
+  const pendingMembers = members.filter((m) => m.status === 'pending');
 
   // Count overdue, due-soon, and completion progress
   const overdueCount = tasks.filter((t) => t.dueAlert === 'overdue').length;
@@ -302,7 +330,8 @@ export function BoardPage({ project, onBackToProjects }) {
               className={`tab-btn ${activeTab === 'members' ? 'active' : ''}`}
               onClick={() => setActiveTab('members')}
             >
-              Members ({members.length})
+              Members ({approvedMembers.length})
+              {isOwner && pendingMembers.length > 0 ? ` · ${pendingMembers.length} pending` : ''}
             </button>
             <button
               type="button"
@@ -389,7 +418,7 @@ export function BoardPage({ project, onBackToProjects }) {
               >
                 <option value="">All Members</option>
                 <option value="unassigned">Unassigned</option>
-                {members.map((m) => (
+                {approvedMembers.map((m) => (
                   <option key={m.userId} value={m.userId}>
                     {m.name}
                   </option>
@@ -481,6 +510,7 @@ export function BoardPage({ project, onBackToProjects }) {
                   status={col.status}
                   title={col.title}
                   tasks={tasks.filter((t) => t.status === col.status)}
+                  isOwner={isOwner}
                   onSelectTask={handleOpenEditTask}
                   onMoveStatus={handleMoveStatus}
                   onQuickAdd={handleOpenNewTask}
@@ -546,7 +576,16 @@ export function BoardPage({ project, onBackToProjects }) {
         </>
       )}
 
-      {activeTab === 'members' && <MemberList project={project} members={members} />}
+      {activeTab === 'members' && (
+        <MemberList
+          project={project}
+          members={approvedMembers}
+          pendingMembers={pendingMembers}
+          isOwner={isOwner}
+          onApproveMember={handleApproveMember}
+          onRemoveMember={handleRemoveMember}
+        />
+      )}
 
       {activeTab === 'activity' && (
         <ActivityPanel activities={activities} onRefresh={fetchMembersAndActivities} />
@@ -561,7 +600,8 @@ export function BoardPage({ project, onBackToProjects }) {
           projectId={project.id}
           task={selectedTask}
           defaultStatus={defaultModalStatus}
-          members={members}
+          members={approvedMembers}
+          isOwner={isOwner}
           origin={modalOrigin}
           onClose={() => {
             setModalOpen(false);

@@ -5,6 +5,7 @@ export function Column({
   status,
   title,
   tasks,
+  isOwner = false,
   onSelectTask,
   onMoveStatus,
   onQuickAdd,
@@ -73,6 +74,7 @@ export function Column({
             <TaskCard
               key={task.id}
               task={task}
+              isOwner={isOwner}
               onSelectTask={onSelectTask}
               onMoveStatus={onMoveStatus}
               movingTaskId={movingTaskId}

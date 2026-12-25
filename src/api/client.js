@@ -89,6 +89,12 @@ export const api = {
 
   listMembers: (projectId) => apiRequest(`/api/v1/projects/${projectId}/members`),
 
+  approveMember: (projectId, userId) =>
+    apiRequest(`/api/v1/projects/${projectId}/members/${userId}/approve`, { method: 'PATCH' }),
+
+  removeMember: (projectId, userId) =>
+    apiRequest(`/api/v1/projects/${projectId}/members/${userId}`, { method: 'DELETE' }),
+
   listTasks: (projectId, params = {}) => {
     const search = new URLSearchParams();
     for (const [key, val] of Object.entries(params)) {
