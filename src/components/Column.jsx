@@ -48,7 +48,7 @@ export function Column({
           <button
             type="button"
             className="btn btn-ghost btn-sm"
-            onClick={() => onQuickAdd(status)}
+            onClick={(e) => onQuickAdd(status, e)}
             aria-label={`Add task to ${title}`}
           >
             + Add

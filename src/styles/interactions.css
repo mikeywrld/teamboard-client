@@ -1,0 +1,346 @@
+/* ==========================================================================
+   TeamBoard Tactile Micro-Interactions & Transitions
+   (Toggle Squash, Hold-to-Confirm, Magnetic Button, Tab Pill Glide,
+    Skeleton Handoff, Button-to-Progress, Origin-Aware Menu,
+    Search Expand, Velocity Tilt — WCAG prefers-reduced-motion aware)
+   ========================================================================== */
+
+:root {
+  --spring-snappy: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --spring-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* 1. Toggle Squash — tactile spring squash & rebound on existing toggle / pill controls */
+.toggle-squash,
+.join-code-pill,
+.assistant-fab,
+.assistant-chip,
+.btn {
+  transform-origin: center;
+  will-change: transform;
+}
+
+.toggle-squash:active:not(:disabled),
+.join-code-pill:active:not(:disabled),
+.assistant-chip:active:not(:disabled),
+.btn:active:not(:disabled) {
+  transform: scaleX(1.055) scaleY(0.91) !important;
+  transition: transform 0.08s ease-out !important;
+}
+
+.toggle-squash.is-toggled {
+  animation: squashRebound 0.38s var(--spring-snappy);
+}
+
+@keyframes squashRebound {
+  0% {
+    transform: scaleX(1) scaleY(1);
+  }
+  30% {
+    transform: scaleX(1.1) scaleY(0.86);
+  }
+  65% {
+    transform: scaleX(0.96) scaleY(1.05);
+  }
+  100% {
+    transform: scaleX(1) scaleY(1);
+  }
+}
+
+/* 2. Magnetic Button — smooth cursor-tracked pull on primary CTAs */
+.magnetic-btn {
+  transform: translate3d(var(--mag-x, 0px), var(--mag-y, 0px), 0);
+  transition:
+    transform 0.38s var(--spring-snappy),
+    background 0.16s ease,
+    box-shadow 0.2s ease,
+    border-color 0.16s ease;
+}
+
+.magnetic-btn:hover:not(:disabled) {
+  transform: translate3d(var(--mag-x, 0px), calc(var(--mag-y, 0px) - 1.5px), 0);
+}
+
+/* 3. Hold to Confirm — destructive button fills smoothly while held */
+.hold-confirm-btn {
+  position: relative;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+  transition: transform 0.16s var(--spring-smooth), border-color 0.15s ease, color 0.15s ease;
+}
+
+.hold-confirm-btn.is-holding {
+  transform: scale(0.97);
+  border-color: var(--danger);
+  color: #9f1239;
+}
+
+.hold-confirm-fill {
+  position: absolute;
+  inset: 0;
+  width: var(--hold-pct, 0%);
+  background: linear-gradient(90deg, rgba(225, 29, 72, 0.22), rgba(225, 29, 72, 0.42));
+  pointer-events: none;
+  transition: width 0.04s linear;
+}
+
+.hold-confirm-label {
+  position: relative;
+  z-index: 1;
+}
+
+/* 4. Tab Pill Glide — gliding spring indicator inside .board-tabs */
+.board-tabs {
+  position: relative;
+  isolation: isolate;
+}
+
+.tab-pill-glider {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 0;
+  border-radius: 7px;
+  background: var(--bg-surface);
+  box-shadow: 0 2px 8px rgba(11, 31, 68, 0.1);
+  z-index: 0;
+  pointer-events: none;
+  transition:
+    transform 0.34s var(--spring-snappy),
+    width 0.34s var(--spring-snappy),
+    opacity 0.2s ease;
+}
+
+.board-tabs .tab-btn {
+  position: relative;
+  z-index: 1;
+}
+
+.board-tabs .tab-btn.active {
+  background: transparent;
+  box-shadow: none;
+}
+
+/* 5. Skeleton Handoff — shimmer placeholders & smooth content cross-fade */
+.skel {
+  border-radius: 8px;
+  background: linear-gradient(
+    90deg,
+    rgba(203, 213, 225, 0.42) 25%,
+    rgba(255, 255, 255, 0.85) 50%,
+    rgba(203, 213, 225, 0.42) 75%
+  );
+  background-size: 220% 100%;
+  animation: skelShimmer 1.35s ease-in-out infinite;
+}
+
+.skel-pill {
+  height: 22px;
+  border-radius: 999px;
+}
+
+.skel-line {
+  height: 14px;
+  border-radius: 6px;
+}
+
+.skel-line.short {
+  height: 11px;
+}
+
+.skeleton-card {
+  cursor: default !important;
+  pointer-events: none;
+}
+
+@keyframes skelShimmer {
+  0% {
+    background-position: 180% 0;
+  }
+  100% {
+    background-position: -40% 0;
+  }
+}
+
+.handoff-reveal {
+  animation: handoffFadeLift 0.32s var(--spring-smooth) both;
+}
+
+@keyframes handoffFadeLift {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.992);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* 6. Button to Progress — inline animated progress sweep & spinner on async submit */
+.btn-progress-host {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-progress-content {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
+
+.btn-progress-bar {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 3px;
+  width: 100%;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.15) 0%,
+    rgba(255, 255, 255, 0.92) 50%,
+    rgba(255, 255, 255, 0.15) 100%
+  );
+  background-size: 200% 100%;
+  animation: btnProgressSweep 1.05s linear infinite;
+}
+
+.btn-progress-spinner {
+  width: 13px;
+  height: 13px;
+  border: 2px solid rgba(255, 255, 255, 0.38);
+  border-top-color: #ffffff;
+  border-radius: 50%;
+  animation: btnSpin 0.65s linear infinite;
+}
+
+.btn-secondary .btn-progress-spinner {
+  border-color: rgba(11, 31, 68, 0.2);
+  border-top-color: var(--color-primary);
+}
+
+.btn-progress-host.is-progressing {
+  opacity: 0.94;
+}
+
+@keyframes btnProgressSweep {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+@keyframes btnSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* 7. Origin-Aware Menu & Dialog Entrance */
+.assistant-panel {
+  transform-origin: bottom right;
+  animation: originPopIn 0.28s var(--spring-snappy) both;
+}
+
+.modal-backdrop {
+  animation: backdropFadeIn 0.2s ease both;
+}
+
+.modal-dialog {
+  transform-origin: var(--origin-x, 50%) var(--origin-y, 35%);
+  animation: originPopIn 0.26s var(--spring-snappy) both;
+}
+
+@keyframes originPopIn {
+  from {
+    opacity: 0;
+    transform: scale(0.86) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes backdropFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* 8. Search Expand — smooth column expansion & elevated glow on search focus */
+.filter-bar {
+  transition: grid-template-columns 0.3s var(--spring-smooth), box-shadow 0.22s ease;
+}
+
+@media (min-width: 961px) {
+  .filter-bar.search-expanded {
+    grid-template-columns: 2.35fr repeat(4, minmax(105px, 1fr)) auto;
+    box-shadow: 0 8px 24px rgba(0, 102, 255, 0.1);
+    border-color: #93c5fd;
+  }
+}
+
+.search-expand-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.search-expand-input {
+  transition: border-color 0.18s ease, box-shadow 0.22s ease, padding-right 0.2s ease, background 0.18s ease;
+}
+
+.search-expand-wrap.is-focused .search-expand-input {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 4px rgba(0, 102, 255, 0.14);
+  background: #ffffff;
+}
+
+/* 9. Velocity Tilt — responsive pointer-velocity tilt on Kanban task cards */
+.task-card {
+  transform: perspective(700px) rotateZ(var(--tilt-z, 0deg)) rotateY(var(--tilt-y, 0deg)) translateY(var(--card-lift, 0px));
+  transition:
+    transform 0.24s var(--spring-smooth),
+    box-shadow 0.18s ease,
+    border-color 0.16s ease;
+  will-change: transform;
+}
+
+.task-card:hover {
+  --card-lift: -2px;
+  box-shadow: 0 10px 24px rgba(11, 31, 68, 0.09);
+  border-color: #b8ccf0;
+}
+
+.task-card.is-tilting {
+  transition:
+    transform 0.08s ease-out,
+    box-shadow 0.18s ease,
+    border-color 0.16s ease;
+}
+
+/* Respect WCAG 2.1 Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .magnetic-btn,
+  .task-card {
+    transform: none !important;
+  }
+}

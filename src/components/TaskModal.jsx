@@ -1,11 +1,13 @@
 import React, { useEffect, useState } from 'react';
 import { api } from '../api/client.js';
+import { HoldConfirmButton, MagneticButton } from './MotionControls.jsx';
 
 export function TaskModal({
   projectId,
   task,
   defaultStatus = 'todo',
   members = [],
+  origin = null,
   onClose,
   onSaved,
   onDeleted
@@ -128,7 +130,14 @@ export function TaskModal({
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="modal-dialog">
+      <div
+        className="modal-dialog"
+        style={
+          origin
+            ? { '--origin-x': origin.x, '--origin-y': origin.y }
+            : undefined
+        }
+      >
         <div
           style={{
             display: 'flex',
@@ -255,23 +264,31 @@ export function TaskModal({
           >
             <div>
               {isEditing && (
-                <button
-                  type="button"
+                <HoldConfirmButton
                   className="btn btn-danger"
-                  disabled={deleting || saving}
-                  onClick={handleDelete}
+                  holdLabel="Keep holding to delete…"
+                  busyLabel="Deleting…"
+                  busy={deleting}
+                  disabled={saving}
+                  onConfirm={handleDelete}
+                  title="Press and hold to delete task"
                 >
-                  {deleting ? 'Deleting…' : 'Delete Task'}
-                </button>
+                  Hold to Delete
+                </HoldConfirmButton>
               )}
             </div>
             <div style={{ display: 'flex', gap: '8px' }}>
               <button type="button" className="btn btn-secondary" onClick={onClose}>
                 Cancel
               </button>
-              <button type="submit" className="btn btn-primary" disabled={saving}>
-                {saving ? 'Saving…' : 'Save Task'}
-              </button>
+              <MagneticButton
+                type="submit"
+                className="btn btn-primary"
+                loading={saving}
+                loadingText="Saving…"
+              >
+                Save Task
+              </MagneticButton>
             </div>
           </div>
         </form>
@@ -337,13 +354,15 @@ export function TaskModal({
                 value={commentText}
                 onChange={(e) => setCommentText(e.target.value)}
               />
-              <button
+              <MagneticButton
                 type="submit"
                 className="btn btn-primary"
-                disabled={postingComment || !commentText.trim()}
+                loading={postingComment}
+                loadingText="Posting…"
+                disabled={!commentText.trim()}
               >
-                {postingComment ? 'Posting…' : 'Post Comment'}
-              </button>
+                Post Comment
+              </MagneticButton>
             </form>
           </section>
         )}

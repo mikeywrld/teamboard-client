@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { api } from '../api/client.js';
+import { MagneticButton } from './MotionControls.jsx';
 
 const QUICK_PROMPTS = [
   'Báo cáo tiến độ hôm nay',
@@ -164,27 +165,29 @@ export function AssistantWidget({ project }) {
               disabled={sending}
               onChange={(e) => setInput(e.target.value)}
             />
-            <button
+            <MagneticButton
               type="submit"
               className="btn btn-primary btn-sm"
-              disabled={sending || !input.trim()}
+              loading={sending}
+              loadingText="Thinking…"
+              disabled={!input.trim()}
             >
               Send
-            </button>
+            </MagneticButton>
           </form>
         </section>
       )}
 
-      <button
+      <MagneticButton
         type="button"
-        className="assistant-fab"
+        className={`assistant-fab toggle-squash ${open ? 'is-toggled' : ''}`}
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
         aria-label="Toggle TeamBoard Assistant"
       >
         <span aria-hidden="true">✦</span>
         <span>{open ? 'Hide Assistant' : 'Assistant'}</span>
-      </button>
+      </MagneticButton>
     </div>
   );
 }

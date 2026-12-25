@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { api } from '../api/client.js';
 import { connectProjectSocket } from '../api/socket.js';
 import { Column } from '../components/Column.jsx';
@@ -6,6 +6,7 @@ import { TaskModal } from '../components/TaskModal.jsx';
 import { MemberList } from '../components/MemberList.jsx';
 import { ActivityPanel } from '../components/ActivityPanel.jsx';
 import { AssistantWidget } from '../components/AssistantWidget.jsx';
+import { BoardSkeleton, MagneticButton } from '../components/MotionControls.jsx';
 import { StatsPage } from './Stats.jsx';
 
 const COLUMNS = [
@@ -46,6 +47,33 @@ export function BoardPage({ project, onBackToProjects }) {
   // Socket.IO Realtime Status (F11)
   const [socketState, setSocketState] = useState('connecting');
   const [copiedCode, setCopiedCode] = useState(false);
+
+  // Micro-interaction states (Search Expand, Tab Pill Glide, Origin-Aware Modal)
+  const [searchFocused, setSearchFocused] = useState(false);
+  const [modalOrigin, setModalOrigin] = useState(null);
+  const tabsRef = useRef(null);
+  const tabBtnRefs = useRef({});
+  const [glider, setGlider] = useState({ x: 0, width: 0, ready: false });
+
+  const syncTabGlider = useCallback(() => {
+    const container = tabsRef.current;
+    const activeEl = tabBtnRefs.current[activeTab];
+    if (!container || !activeEl) return;
+    setGlider({
+      x: activeEl.offsetLeft,
+      width: activeEl.offsetWidth,
+      ready: true
+    });
+  }, [activeTab]);
+
+  useLayoutEffect(() => {
+    syncTabGlider();
+  }, [syncTabGlider, pageInfo.total, members.length, activities.length]);
+
+  useEffect(() => {
+    window.addEventListener('resize', syncTabGlider);
+    return () => window.removeEventListener('resize', syncTabGlider);
+  }, [syncTabGlider]);
 
   const fetchTasks = useCallback(async () => {
     setLoadingTasks(true);
@@ -140,13 +168,26 @@ export function BoardPage({ project, onBackToProjects }) {
     }
   };
 
-  const handleOpenNewTask = (initialStatus = 'todo') => {
+  const captureOrigin = (evt) => {
+    if (evt && typeof evt.clientX === 'number' && typeof evt.clientY === 'number' && window.innerWidth) {
+      setModalOrigin({
+        x: `${Math.round((evt.clientX / window.innerWidth) * 100)}%`,
+        y: `${Math.round((evt.clientY / window.innerHeight) * 100)}%`
+      });
+    } else {
+      setModalOrigin(null);
+    }
+  };
+
+  const handleOpenNewTask = (initialStatus = 'todo', evt = null) => {
+    captureOrigin(evt);
     setSelectedTask(null);
     setDefaultModalStatus(initialStatus);
     setModalOpen(true);
   };
 
-  const handleOpenEditTask = (task) => {
+  const handleOpenEditTask = (task, evt = null) => {
+    captureOrigin(evt);
     setSelectedTask(task);
     setDefaultModalStatus(task.status);
     setModalOpen(true);
@@ -205,7 +246,7 @@ export function BoardPage({ project, onBackToProjects }) {
             </span>
             <button
               type="button"
-              className="join-code-pill"
+              className={`join-code-pill toggle-squash ${copiedCode ? 'is-toggled' : ''}`}
               style={{ cursor: 'pointer' }}
               onClick={handleCopyCode}
               title="Click to copy project Join Code"
@@ -232,9 +273,22 @@ export function BoardPage({ project, onBackToProjects }) {
         </div>
 
         <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
-          <nav className="board-tabs" aria-label="Project views">
+          <nav className="board-tabs" ref={tabsRef} aria-label="Project views">
+            {glider.ready && (
+              <span
+                className="tab-pill-glider"
+                aria-hidden="true"
+                style={{
+                  transform: `translate3d(${glider.x}px, 0, 0)`,
+                  width: `${glider.width}px`
+                }}
+              />
+            )}
             <button
               type="button"
+              ref={(el) => {
+                tabBtnRefs.current.board = el;
+              }}
               className={`tab-btn ${activeTab === 'board' ? 'active' : ''}`}
               onClick={() => setActiveTab('board')}
             >
@@ -242,6 +296,9 @@ export function BoardPage({ project, onBackToProjects }) {
             </button>
             <button
               type="button"
+              ref={(el) => {
+                tabBtnRefs.current.members = el;
+              }}
               className={`tab-btn ${activeTab === 'members' ? 'active' : ''}`}
               onClick={() => setActiveTab('members')}
             >
@@ -249,6 +306,9 @@ export function BoardPage({ project, onBackToProjects }) {
             </button>
             <button
               type="button"
+              ref={(el) => {
+                tabBtnRefs.current.activity = el;
+              }}
               className={`tab-btn ${activeTab === 'activity' ? 'active' : ''}`}
               onClick={() => setActiveTab('activity')}
             >
@@ -256,19 +316,22 @@ export function BoardPage({ project, onBackToProjects }) {
             </button>
             <button
               type="button"
+              ref={(el) => {
+                tabBtnRefs.current.stats = el;
+              }}
               className={`tab-btn ${activeTab === 'stats' ? 'active' : ''}`}
               onClick={() => setActiveTab('stats')}
             >
               Analytics
             </button>
           </nav>
-          <button
+          <MagneticButton
             type="button"
             className="btn btn-primary btn-sm"
-            onClick={() => handleOpenNewTask('todo')}
+            onClick={(e) => handleOpenNewTask('todo', e)}
           >
             + New Task
-          </button>
+          </MagneticButton>
         </div>
       </div>
 
@@ -290,20 +353,27 @@ export function BoardPage({ project, onBackToProjects }) {
       {activeTab === 'board' && (
         <>
           {/* Filter, Search & Sort Bar */}
-          <section className="filter-bar" aria-label="Filter and search tasks">
+          <section
+            className={`filter-bar ${searchFocused || searchQuery ? 'search-expanded' : ''}`}
+            aria-label="Filter and search tasks"
+          >
             <div className="filter-field">
               <label htmlFor="filter-search-q">Search</label>
-              <input
-                id="filter-search-q"
-                className="form-control"
-                type="search"
-                placeholder="Search by title or description..."
-                value={searchQuery}
-                onChange={(e) => {
-                  setSearchQuery(e.target.value);
-                  setPage(1);
-                }}
-              />
+              <div className={`search-expand-wrap ${searchFocused ? 'is-focused' : ''}`}>
+                <input
+                  id="filter-search-q"
+                  className="form-control search-expand-input"
+                  type="search"
+                  placeholder="Search by title or description..."
+                  value={searchQuery}
+                  onFocus={() => setSearchFocused(true)}
+                  onBlur={() => setSearchFocused(false)}
+                  onChange={(e) => {
+                    setSearchQuery(e.target.value);
+                    setPage(1);
+                  }}
+                />
+              </div>
             </div>
 
             <div className="filter-field">
@@ -400,11 +470,11 @@ export function BoardPage({ project, onBackToProjects }) {
             </div>
           </section>
 
-          {/* 4-Column Kanban Board */}
+          {/* 4-Column Kanban Board (Skeleton Handoff) */}
           {loadingTasks ? (
-            <div className="surface-card">Loading Kanban board…</div>
+            <BoardSkeleton />
           ) : (
-            <div className="kanban-board">
+            <div className="kanban-board handoff-reveal">
               {COLUMNS.map((col) => (
                 <Column
                   key={col.status}
@@ -492,6 +562,7 @@ export function BoardPage({ project, onBackToProjects }) {
           task={selectedTask}
           defaultStatus={defaultModalStatus}
           members={members}
+          origin={modalOrigin}
           onClose={() => {
             setModalOpen(false);
             setSelectedTask(null);

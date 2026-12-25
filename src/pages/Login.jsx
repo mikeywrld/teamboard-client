@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { api } from '../api/client.js';
 import { GoogleSignInButton } from '../components/GoogleSignInButton.jsx';
+import { MagneticButton } from '../components/MotionControls.jsx';
 
 export function LoginPage({ onSuccess, onSwitchToRegister }) {
   const [email, setEmail] = useState('');
@@ -167,14 +168,15 @@ export function LoginPage({ onSuccess, onSwitchToRegister }) {
               />
             </div>
 
-            <button
+            <MagneticButton
               type="submit"
               className="btn btn-primary"
               style={{ width: '100%', marginTop: '6px', padding: '11px 16px' }}
-              disabled={loading}
+              loading={loading}
+              loadingText="Signing in…"
             >
-              {loading ? 'Signing in…' : 'Sign in'}
-            </button>
+              Sign in
+            </MagneticButton>
           </form>
 
           <div className="demo-divider">or continue with</div>

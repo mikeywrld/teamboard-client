@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { api } from '../api/client.js';
+import { MagneticButton, StatsSkeleton } from '../components/MotionControls.jsx';
 
 export function StatsPage({ project, onBackToBoard }) {
   const [data, setData] = useState(null);
@@ -65,14 +66,16 @@ export function StatsPage({ project, onBackToBoard }) {
           <button type="button" className="btn btn-secondary btn-sm" onClick={onBackToBoard}>
             ← Back to Board
           </button>
-          <button
+          <MagneticButton
             type="button"
             className="btn btn-primary btn-sm"
-            disabled={downloading || loading}
+            loading={downloading}
+            loadingText="Exporting…"
+            disabled={loading}
             onClick={handleExportCsv}
           >
-            {downloading ? 'Exporting…' : '⬇ Export CSV Report'}
-          </button>
+            ⬇ Export CSV Report
+          </MagneticButton>
         </div>
       </div>
 
@@ -83,9 +86,9 @@ export function StatsPage({ project, onBackToBoard }) {
       )}
 
       {loading ? (
-        <div className="surface-card">Calculating contribution statistics…</div>
+        <StatsSkeleton />
       ) : (
-        <>
+        <div className="handoff-reveal">
           <div className="stats-summary-grid">
             <div className="stat-metric-card">
               <div style={{ fontSize: '12px', color: 'var(--text-muted)', fontWeight: 700 }}>
@@ -187,7 +190,7 @@ export function StatsPage({ project, onBackToBoard }) {
               </table>
             </div>
           </div>
-        </>
+        </div>
       )}
     </section>
   );

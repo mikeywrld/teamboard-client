@@ -1,5 +1,10 @@
 import React, { useEffect, useState } from 'react';
 import { api } from '../api/client.js';
+import {
+  HoldConfirmButton,
+  MagneticButton,
+  ProjectsSkeleton
+} from '../components/MotionControls.jsx';
 
 export function ProjectsPage({ onOpenProject }) {
   const [projects, setProjects] = useState([]);
@@ -133,9 +138,14 @@ export function ProjectsPage({ onOpenProject }) {
               />
             </div>
 
-            <button type="submit" className="btn btn-primary" disabled={creating}>
-              {creating ? 'Creating…' : '+ Create Project'}
-            </button>
+            <MagneticButton
+              type="submit"
+              className="btn btn-primary"
+              loading={creating}
+              loadingText="Creating…"
+            >
+              + Create Project
+            </MagneticButton>
           </form>
         </section>
 
@@ -159,9 +169,14 @@ export function ProjectsPage({ onOpenProject }) {
             <p style={{ margin: '0 0 14px', fontSize: '13px', color: 'var(--text-muted)' }}>
               Enter the unique invite code shared by your project owner to join their board.
             </p>
-            <button type="submit" className="btn btn-secondary" disabled={joining}>
-              {joining ? 'Joining…' : 'Join with Code →'}
-            </button>
+            <MagneticButton
+              type="submit"
+              className="btn btn-secondary"
+              loading={joining}
+              loadingText="Joining…"
+            >
+              Join with Code →
+            </MagneticButton>
           </form>
         </section>
       </div>
@@ -184,16 +199,16 @@ export function ProjectsPage({ onOpenProject }) {
         </div>
 
         {loading ? (
-          <div className="surface-card">Loading your projects…</div>
+          <ProjectsSkeleton />
         ) : projects.length === 0 ? (
-          <div className="surface-card" style={{ textAlign: 'center', padding: '40px 20px' }}>
+          <div className="surface-card handoff-reveal" style={{ textAlign: 'center', padding: '40px 20px' }}>
             <h3 style={{ margin: '0 0 8px' }}>Create or join your first project</h3>
             <p style={{ margin: 0, color: 'var(--text-muted)' }}>
               Use the forms above to start a new project board or join an existing team with a code.
             </p>
           </div>
         ) : (
-          <div className="projects-grid">
+          <div className="projects-grid handoff-reveal">
             {projects.map((p) => {
               const pct =
                 p.taskCount > 0 ? Math.round(((p.doneCount || 0) / p.taskCount) * 100) : 0;
@@ -250,21 +265,23 @@ export function ProjectsPage({ onOpenProject }) {
                       </span>
                       <div style={{ display: 'flex', gap: '6px' }}>
                         {p.role === 'owner' && (
-                          <button
-                            type="button"
+                          <HoldConfirmButton
                             className="btn btn-danger btn-sm"
-                            onClick={() => handleDeleteProject(p)}
+                            holdLabel="Hold…"
+                            busyLabel="Deleting…"
+                            onConfirm={() => handleDeleteProject(p)}
+                            title="Press and hold to delete project"
                           >
-                            Delete
-                          </button>
+                            Hold to Delete
+                          </HoldConfirmButton>
                         )}
-                        <button
+                        <MagneticButton
                           type="button"
                           className="btn btn-primary btn-sm"
                           onClick={() => onOpenProject(p)}
                         >
                           Open Board →
-                        </button>
+                        </MagneticButton>
                       </div>
                     </div>
                   </div>

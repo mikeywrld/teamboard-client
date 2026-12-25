@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 
 const STATUS_ORDER = ['todo', 'doing', 'review', 'done'];
 const STATUS_LABELS = {
@@ -22,6 +22,41 @@ export function TaskCard({ task, onSelectTask, onMoveStatus, movingTaskId }) {
     currentIdx >= 0 && currentIdx < STATUS_ORDER.length - 1 ? STATUS_ORDER[currentIdx + 1] : null;
 
   const isBusy = movingTaskId === task.id;
+
+  // Velocity Tilt state (subtle pointer velocity tilt, springs back smoothly)
+  const [tilt, setTilt] = useState({ z: 0, y: 0, active: false });
+  const lastXRef = useRef(null);
+  const settleTimerRef = useRef(null);
+
+  useEffect(
+    () => () => {
+      if (settleTimerRef.current) clearTimeout(settleTimerRef.current);
+    },
+    []
+  );
+
+  const handlePointerMove = (e) => {
+    if (e.pointerType === 'touch') return;
+    if (lastXRef.current !== null) {
+      const dx = e.clientX - lastXRef.current;
+      if (Math.abs(dx) > 1) {
+        const clampedZ = Math.max(-2.2, Math.min(2.2, dx * 0.14));
+        const clampedY = Math.max(-4, Math.min(4, dx * 0.24));
+        setTilt({ z: clampedZ, y: clampedY, active: true });
+        if (settleTimerRef.current) clearTimeout(settleTimerRef.current);
+        settleTimerRef.current = setTimeout(() => {
+          setTilt({ z: 0, y: 0, active: false });
+        }, 120);
+      }
+    }
+    lastXRef.current = e.clientX;
+  };
+
+  const handlePointerLeave = () => {
+    lastXRef.current = null;
+    if (settleTimerRef.current) clearTimeout(settleTimerRef.current);
+    setTilt({ z: 0, y: 0, active: false });
+  };
 
   const dueAlertClass =
     task.dueAlert === 'overdue'
@@ -54,11 +89,18 @@ export function TaskCard({ task, onSelectTask, onMoveStatus, movingTaskId }) {
 
   return (
     <article
-      className={`task-card ${dueAlertClass}`}
+      className={`task-card ${dueAlertClass} ${tilt.active ? 'is-tilting' : ''}`}
       draggable
+      onPointerMove={handlePointerMove}
+      onPointerLeave={handlePointerLeave}
       onDragStart={(e) => {
+        handlePointerLeave();
         e.dataTransfer.setData('text/plain', String(task.id));
         e.dataTransfer.effectAllowed = 'move';
+      }}
+      style={{
+        '--tilt-z': `${tilt.z.toFixed(2)}deg`,
+        '--tilt-y': `${tilt.y.toFixed(2)}deg`
       }}
       aria-label={`Task: ${task.title}`}
     >
@@ -70,7 +112,7 @@ export function TaskCard({ task, onSelectTask, onMoveStatus, movingTaskId }) {
       <button
         type="button"
         className="task-title-btn"
-        onClick={() => onSelectTask(task)}
+        onClick={(e) => onSelectTask(task, e)}
       >
         {task.title}
       </button>
@@ -107,19 +149,23 @@ export function TaskCard({ task, onSelectTask, onMoveStatus, movingTaskId }) {
           {nextStatus && (
             <button
               type="button"
-              className="btn btn-primary btn-sm"
+              className={`btn btn-primary btn-sm btn-progress-host ${isBusy ? 'is-progressing' : ''}`}
               disabled={isBusy}
               onClick={() => onMoveStatus(task.id, nextStatus)}
               title={`Move to ${STATUS_LABELS[nextStatus]}`}
             >
-              {STATUS_LABELS[nextStatus]} →
+              {isBusy && <span className="btn-progress-bar" aria-hidden="true" />}
+              <span className="btn-progress-content">
+                {isBusy && <span className="btn-progress-spinner" aria-hidden="true" />}
+                <span>{isBusy ? 'Moving…' : `${STATUS_LABELS[nextStatus]} →`}</span>
+              </span>
             </button>
           )}
         </div>
         <button
           type="button"
           className="btn btn-ghost btn-sm"
-          onClick={() => onSelectTask(task)}
+          onClick={(e) => onSelectTask(task, e)}
         >
           Details
         </button>
